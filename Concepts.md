@@ -1,7 +1,9 @@
 # Architecture
-Diligent consists of two components: Minions and Shell
+Diligent consists of two main components: Minions and Shell
 - **Minions**: We can setup Diligent with one or more Minion nodes. These simulate application nodes. They connect to the DB and execute SQL operations on the DB to simulate workloads.
 - **Shell**: It is an interactive command line shell that we can use to issue commands to a collection of Minion nodes. This is the main user interface for using Diligent.
+
+Additionally to view the metrics, we need to use [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/)
 
 TODO: Insert Diagram
 
@@ -33,7 +35,7 @@ One of the recipes for using Diligent is to create more than one table, and defi
 
 See the [sql](https://github.com/flipkart-incubator/diligent/tree/main/sql) directory in the source code for some sample schemas.
 
-# Understanding The Diligent Schema
+# Understanding The Schema
 The columns in the Diligent schema, and the way Diligent fills them, represents situations that commonly arise in real-life applications:
 - **pk: Primary Key**
     - Diligent fills this column with unique string values. 
@@ -70,7 +72,7 @@ The columns in the Diligent schema, and the way Diligent fills them, represents 
     - The size of the payload column can be increased if we want to simulate records with > 10K bytes length.
 
 
-# Dataspec
+# Dataspecs
 To use Diligent, we need to need to create a Dataspec.
 - A Dataspec is created from two main inputs:
     - Total number of records
@@ -84,3 +86,43 @@ The Dataspec is saved as a file and can be reused any number of times.
 - We can use the same Dataspec to read, update, delete data from an already populated table.
 
 Dataspecs can be created, examined and used through the Diligent Shell.
+
+# Workloads
+Once a Dataspec has been defined, we can use Diligent to execute workloads against a DB. 
+Diligent provides the following workloads:
+- **insert**
+    - Inserts records into the specified table in random order by primary key.
+    - Does not use transactions.
+    - The workload will stop when all the records as specified in the Dataspec have been inserted.
+    - The table should be either empty to start with, or may be pre-populated with records from another Dataspec (the probability of key clashes between two different Dataspecs is very low).
+- **insert-txn**
+    - Same as insert workload above, except that it uses transaction.
+    - B records are inserted in one transaction, where B is the batch-size specified while running the workload
+- **select-pk**
+    - Selects records from the specified table by primary key, in random order by primary key.
+    - Does not use transactions.
+    - The workload runs continuously and does not stop unless explicitly stopped.
+    - The table should be pre-populated with records from the same Dataspec
+- **select-pk-txn**
+    - Same as select-pk workload above, except that it uses transactions.
+    - B records are selected in one transaction, where B is the batch-size specified while running the workload
+- **select-uk**
+    - Similar to select-pk, except that records are looked up by the uniq column (unique secondary key).
+- **select-uk-txn**
+    - Similar to select-pk-txn, except that records are looked up by the uniq column (unique secondary key).
+- **update**
+    - Updates the payload field of records in the specified table after looking up by primary key, in random order by primary key.
+    - Does not use transactions.
+    - The workload runs continuously and does not stop unless explicitly stopped.
+    - The table should be pre-populated with records from the same Dataspec.
+- **update-txn**
+    - Same as update workload above, except that it uses transactions.
+    - B records are updated in one transaction, where B is the batch-size specified while running the workload
+- **delete**
+    - Deletes records from the specified table in random order by primary key.
+    - Does not use transactions.
+    - The workload will stop when all the records as specified in the Dataspec have been deleted.
+    - The table should be pre-populated with records from the same Dataspec.
+- **delete-txn**
+    - Same as delete workload above, except that it uses transactions.
+    - B records are deleted in one transaction, where B is the batch-size specified while running the workload
