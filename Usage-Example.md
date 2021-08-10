@@ -116,7 +116,7 @@ $ docker attach diligent_shell_1
 diligent »
 ```
 
-The diligent interactive shell comes with help, auto complete and command history.
+The diligent interactive shell comes with help, auto complete and command history. It is powered by [Grumble](https://github.com/desertbit/grumble)
 
 ```
 diligent » help
@@ -144,7 +144,7 @@ rec-size: 2048
 Done!
 ```
 
-The Dataspec is now saved as a file locally wherever the Diligent Shell is running.
+```1m2k``` is the name we give to the Dataspec. We can use any meaningful name as long as it is a valid file name. The Dataspec is now saved as a .json file locally wherever the Diligent Shell is running.
 
 # Run Workloads
 ## Add Minions
@@ -185,7 +185,7 @@ minion0:9119: OK
 Successful on 1/1 minions
 ```
 
-## Run the Workloads
+## Run Workloads And Observe Performance
 For our example, we will run an insert workload first on the ```baseline``` table and then on the ```experiment``` table, and examine the latencies in Grafana.
 
 1. Run the insert workload with a concurrency of 5 on the ```baseline``` table:
@@ -207,7 +207,10 @@ minion0:9119: OK
 Successful on 1/1 minions
 ```
 
-We can check the status of currently running workloads using the ```workload show``` command
+Once we run workoads, we can see the performance characteristics as observed by the workload in the Grafana dashboard.
+You can access the Grafana dashboard on ```localhost:3000```. The Grafana default credentials are ```admin``` and ```admin```.
+
+From the Diligent Shell we can check the status of currently running workloads using the ```workload show``` command
 ```
 diligent » workload show
 minion0:9119: Currently running workload=insert table=baseline
@@ -221,7 +224,7 @@ Successful on 1/1 minions
 
 We can abruptly terminate a workload using the ```workload stop``` command
 
-2. We pause for a couple of minutes, and then run the same insert workload with a concurrency of 5 on the ```experiment``` table:
+2. Once the workload completes on baseline table, we pause for a couple of minutes, and then run the same insert workload with a concurrency of 5 on the ```experiment``` table:
 ```
 diligent » workload run -c 5 insert experiment
 Running workload: insert
