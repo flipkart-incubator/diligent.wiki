@@ -134,12 +134,12 @@ Commands:
 ```
 
 # Define a Dataspec
-Lets say we want to run our test on a table with 100K rows, each of approx 2KB size. We create a Dataspec as follows:
+Lets say we want to run our test on a table with 1 million rows, each of approx 2KB size. We create a Dataspec as follows:
 ```
-diligent » dataspec create --num-recs 100000 --rec-size 2048 100k2k
+diligent » dataspec create --num-recs 1000000 --rec-size 2048 1m2k
 Creating dataspec...
-name: 100k2k
-num-recs: 100000
+name: 1m2k
+num-recs: 1000000
 rec-size: 2048
 Done!
 ```
@@ -179,8 +179,8 @@ Successful on 1/1 minions
 Next, we load the Dataspec that we had defined earlier. Loading the Dataspec sends it to all the registered minions. This equips the minions to be able to run a workload, where the data is as specified in the Dataspec.
 
 ```
-diligent » dataspec load 100k2k
-Loading data spec from file: 100k2k.json
+diligent » dataspec load 1m2k
+Loading data spec from file: 1m2k.json
 minion0:9119: OK
 Successful on 1/1 minions
 ```
@@ -193,8 +193,8 @@ For our example, we will run an insert workload first on the ```baseline``` tabl
 ```
 diligent » workload run -c 5 insert baseline
 Running workload: insert
-    dataspec: 100k2k.json
-    numRows: 100000
+    dataspec: 1m2k.json
+    numRows: 1000000
     recordSize: 2048
     driver: mysql
     url: tester:password@tcp(dbhost)/diligent
@@ -221,12 +221,12 @@ Successful on 1/1 minions
 
 We can abruptly terminate a workload using the ```workload stop``` command
 
-2. Run the insert workload with a concurrency of 5 on the ```experiment``` table:
+2. We pause for a couple of minutes, and then run the same insert workload with a concurrency of 5 on the ```experiment``` table:
 ```
 diligent » workload run -c 5 insert experiment
 Running workload: insert
-    dataspec: 100k2k.json
-    numRows: 100000
+    dataspec: 1m2k.json
+    numRows: 1000000
     recordSize: 2048
     driver: mysql
     url: tester:password@tcp(dbhost)/diligent
