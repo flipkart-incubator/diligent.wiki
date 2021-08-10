@@ -243,5 +243,10 @@ Successful on 1/1 minions
 ```
 
 # Analyse Performance Data
-Once we run workoads, we can see the performance characteristics as observed by the workload in the Grafana dashboard.
-You can access the Grafana dashboard on ```localhost:3000```. The Grafana default credentials are ```admin``` and ```admin```.
+Below is a snapshot of some of the panels in the Grafana dashboard, that shows the performance observed by the runs above:
+
+[[perf-comparison-00.png]]
+
+We can see that the introduction of a unique secondary index has a very slight / negligible impact on the overall throughput and latencies.
+
+Observe how the rate of insert statements is high to start with, and then decreases gradually. On a longer run with a larger number of rows we may be able to see how the values settle or oscillate periodically.
