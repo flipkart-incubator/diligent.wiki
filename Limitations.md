@@ -1,1 +1,1 @@
-* At present Diligent works with MySQL / MySQL compatible databases only (such as TiDB)
+* At present Diligent works with MySQL / MySQL compatible databases only (such as TiDB, Vitess, Galera). We have plans for supporting PostgreSQL compatible databases in the future.
