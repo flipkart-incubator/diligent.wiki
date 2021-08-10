@@ -99,7 +99,7 @@ The docker-compose up command will locally build the Docker images for Diligent 
 3. Check launched containers
 In another terminal, we can use the ```docker-compose ps``` command to check the containers which have been launched. Your output should be similar to the one below, showing 4 running containers:
 ```
-ubuntu@host:~/diligent$ docker-compose ps
+$ docker-compose ps
         Name                       Command               State                                   Ports
 ---------------------------------------------------------------------------------------------------------------------------------------
 diligent_grafana_1      /run.sh                          Up      0.0.0.0:3000->3000/tcp,:::3000->3000/tcp
@@ -109,7 +109,10 @@ diligent_prometheus_1   /bin/prometheus --config.f ...   Up      0.0.0.0:9090->9
 diligent_shell_1        /diligent/shell                  Up```
 ```
 
-Docker compose launches all the processes in the background. We need to attach to the interactive Diligent Shell so that we can start using Diligent:
+4. Attach to the interactive Diligent Shell so that we can start using Diligent. In the output above we can see that the name of the container is ```diligent_shell_1```. Please change the command below if the name on your system is different. Press enter after issuing the command and you should see the diligent interactive prompt ```diligent »```
 
+```
+$ docker attach diligent_shell_1
+diligent »
 ```
 
