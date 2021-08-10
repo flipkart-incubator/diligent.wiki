@@ -1,6 +1,6 @@
 # Architecture
 Diligent consists of two components: Minions and Shell
-- **Minions**: We can setup Diligent with one or more Minion nodes. These simulate application nodes. They connect to the DB and run workloads.
+- **Minions**: We can setup Diligent with one or more Minion nodes. These simulate application nodes. They connect to the DB and execute SQL operations on the DB to simulate workloads.
 - **Shell**: It is an interactive command line shell that we can use to issue commands to a collection of Minion nodes. This is the main user interface for using Diligent.
 
 TODO: Insert Diagram
@@ -81,4 +81,4 @@ The Dataspec is saved as a file and can be reused any number of times.
 - We can use the same Dataspec again and again to populate multiple tables with the same data (primary and secondary indexes).
 - We can use the same Dataspec to read, update, delete data from an already populated table.
 
-
+Dataspecs can be created, examined and used through the Diligent Shell.
