@@ -75,8 +75,7 @@ FLUSH PRIVILEGES;
 ```
 
 # Setup Diligent
-## Locally With Docker
-It is very easy to run Diligent locally using Docker. You will need Git, Docker and Docker Compose on the machine.
+It is very easy to get started with Diligent by running all the processes locally using Docker. We will use that method here for simplicity. You will need Git, Docker and Docker Compose on the machine.
 - To setup Docker follow the instructions [here](https://docs.docker.com/engine/install/)
 - To setup Docker Compose follow the instructions [here](https://docs.docker.com/compose/install/)
 
@@ -116,3 +115,34 @@ $ docker attach diligent_shell_1
 diligent »
 ```
 
+The diligent interactive shell comes with help, auto complete and command history.
+
+```
+diligent » help
+
+Diligent: A SQL load runner
+
+Commands:
+  clear         clear the screen
+  dataspec, ds  work with dataspecs
+  db            manage database connections
+  exit          exit the shell
+  help          use 'help [command]' for command help
+  minion, min   manage diligent minions
+  workload, wl  run workloads
+```
+
+# Define a Dataspec
+Lets say we want to run our test on a table with 100K rows, each of approx 2KB size. We create a Dataspec as follows:
+```
+diligent » dataspec create --num-recs 100000 --rec-size 2048 100k2k
+Creating dataspec...
+name: 100k2k
+num-recs: 100000
+rec-size: 2048
+Done!
+```
+
+The Dataspec is now saved as a file locally wherever the Diligent Shell is running.
+
+# Run Workloads
