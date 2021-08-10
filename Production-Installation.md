@@ -1,0 +1,21 @@
+# Objectives
+In the Quick Start Example, we launched Diligent Minion, Diligent Shell, Prometheus and Grafana easily using Docker Compose. Here we discuss the steps for setting up Diligent for a production-grade benchmarking exercise.
+
+# Hardware Considerations
+The following are indicative hardware configurations for Diligent components. 
+* Diligent Shell: It is a very lightweight process. 2 vCPUs and 4GB RAM should be sufficient.
+* Diligent Minion: Depends on the concurrency and number of records in the Dataspec. About 4 vCPUs and 8GB RAM should be good to start with. Increase configuration if you need more concurrency from a single minion. On Dataspecs with larger number of rows OOM may occur. This can be addressed by increasing the amount of RAM.
+
+# Installing and Running Diligent Minion and Shell
+We plan to provide pre-build docker images for Minion and Shell. Until then the following process can be used. You will need ```make``` and ```go``` as prerequisites.
+* Clone the diligent repo
+* ```make```
+* On Minion machines: ```$ build/minion```
+* On Shell machines: ```$ build/shell```
+
+# Installing and Running Prometheus and Grafana
+It is best to run these using docker containers. Please see the [docker compose file](https://github.com/flipkart-incubator/diligent/blob/main/docker-compose.yaml) for hints on how to do that.
+* For Prometheus we need to provide the configuration file which lists the minion hosts
+* For Grafana we need to provision the dashboard and Prometheus data source
+
+Both of these are achieved by mounting volumes into the respective containers.
