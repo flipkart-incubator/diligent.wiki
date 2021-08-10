@@ -1,0 +1,72 @@
+# Architecture
+Diligent consists of two components: Minions and Shell
+- **Minions**: We can setup Diligent with one or more Minion nodes. These simulate application nodes. They connect to the DB and run workloads.
+- **Shell**: It is an interactive command line shell that we can use to issue commands to a collection of Minion nodes. This is the main user interface for using Diligent.
+
+TODO: Insert Diagram
+
+# Diligent Schema
+Diligent simulates application workload by reading / writing data to a table. The table is expected to have the following columns:
+
+```
+CREATE TABLE baseline
+(
+    pk        varchar(32),
+    uniq      varchar(32),
+    small_grp varchar(32),
+    large_grp varchar(32),
+    fixed_val varchar(32),
+    seq_num   int,
+    ts        timestamp,
+    payload   varchar(10240),
+    PRIMARY KEY (pk)
+);
+```
+
+The column names and their types must be as above.
+We have the freedom to:
+- Give any name to the table (diligent workload runs take the table name as a parameter)
+- Create the table under any logical database (we can specify the logical database while connecting to the DB)
+- Define required indexes on the columns (depending on the conditions we want to simulate)
+
+One of the recipes for using Diligent is to create more than one table, and define the indexes differently. This way we can study how indexing affects the performance of the same workload.
+
+# Diligent Schema in Details
+Diligent workloads use these columns as follows:
+- pk: Primary Key
+    - Diligent fills this column with unique string values. 
+    - It acts as the primary key.
+- uniq: Unique Key
+    - Diligent fills this column with unique string values. 
+    - It represents situations where a row has a unique secondary key. 
+    - Depending on the conditions we want to simulate, we can define a unique secondary index on this column.
+- small_grp: Small Group Key
+    - Diligent fills this column with non-unique string values. The value will be the same for a small number of rows (~10). 
+    - It represents situations where a small number of rows have the same value in a particular column.
+    - Depending on the conditions we want to simulate, we can define a non-unique secondary index on this column.
+- large_grp: Large Group Key
+    - Diligent fills this column with non-unique string values. The value will be the same for a larger number of rows (~10,000). 
+    - It represents situations where a large number of rows have the same value in a particular column.
+    - Depending on the conditions we want to simulate, we can define a non-unique secondary index on this column.
+- fixed_val: Fixed Value
+    - Diligent fills this column with a constant string value.
+    - It represents situations where all / almost all rows have the same value in a particular column.
+    - Depending on the conditions we want to simulate, we can define a non-unique secondary index on this column.
+- seq_num: Sequence Number
+    - Diligent fills this column with incrementing integers.
+    - It represents situations where applications use incrementing numbers for a field.
+    - Depending on the conditions we want to simulate, we can define a non-unique secondary index on this column.
+- ts: Timestamp
+    - Diligent fills this column with the current timestamp.
+    - It represents situations where applications use a timestamp filed that is updated with current time.
+    - Depending on the conditions we want to simulate, we can define a non-unique secondary index on this column.
+- payload: Payload
+    - Diligent fills this column with a large random string.
+    - It represents a non-indexed payload.
+    - We can use diligent to simulate workloads with different row sizes. Diligent changes the length of the payload so that the total size of the row is approximately as asked.
+    - The payload column is not meant to be indexed
+    - The size of the payload column can be increased if we want to simulate records with > 10K bytes length.
+
+
+# Dataspec
+To use Diligent, we need to create a Dataspec. A Dataspec contains information that allows 
