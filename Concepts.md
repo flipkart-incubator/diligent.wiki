@@ -31,8 +31,10 @@ We have the freedom to:
 
 One of the recipes for using Diligent is to create more than one table, and define the indexes differently. This way we can study how indexing affects the performance of the same workload.
 
-# Diligent Schema in Details
-Diligent workloads use these columns as follows:
+See the [sql](https://github.com/flipkart-incubator/diligent/tree/main/sql) directory in the source code for some sample schemas.
+
+# Understanding The Diligent Schema
+The columns in the Diligent schema, and the way Diligent fills them, represents common conditions that arise in real-life applications:
 - **pk: Primary Key**
     - Diligent fills this column with unique string values. 
     - It acts as the primary key.
