@@ -19,7 +19,60 @@ Use of Diligent to study the performance of a DB involves the following steps at
     - Run workload
 
 # Setup The DB
+## Install the DB Software
 This is dependent on the DB you want to use. The Diligent Minion and Shell processes must be able to connect to the DB from wherever they are running.
+
+## Create Diligent Schema
+To answer our question we will use two tables - a ``baseline`` table and an ``experiment`` table. 
+- The ``baseline`` table will have only the primary key defined on the ``pk`` column. 
+- The ``experiment`` table will additionally define a unique secondary index on the ``uniq`` column
+
+We use the following SQL commands:
+
+```
+CREATE DATABASE diligent;
+USE diligent;
+
+CREATE TABLE baseline
+(
+    pk        varchar(32)    NOT NULL,
+    uniq      varchar(32)    NOT NULL,
+    small_grp varchar(32)    NOT NULL,
+    large_grp varchar(32)    NOT NULL,
+    fixed_val varchar(32)    NOT NULL,
+    seq_num   int            NOT NULL,
+    ts        timestamp      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    payload   varchar(10240) NOT NULL,
+    PRIMARY KEY (pk)
+);
+
+CREATE TABLE experiment
+(
+    pk        varchar(32)    NOT NULL,
+    uniq      varchar(32)    NOT NULL,
+    small_grp varchar(32)    NOT NULL,
+    large_grp varchar(32)    NOT NULL,
+    fixed_val varchar(32)    NOT NULL,
+    seq_num   int            NOT NULL,
+    ts        timestamp      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    payload   varchar(10240) NOT NULL,
+    PRIMARY KEY (pk),
+    UNIQUE KEY idx_uniq (uniq)
+);
+```
+
+## Create Test Users
+We need to define the credentials that the application will use to connect to the DB. We need to give the user the permissions to operate on the diligent logical DB. 
+
+**WARNING**: The below SQL commands for creating a user and granting permissions is illustrative. Weak passwords and credentials can allow malicious agents to gain access to your DB. Please modify as required by the security policies in your organisation.
+
+```
+CREATE USER 'tester'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON * . 'diligent' TO 'tester'@'localhost';
+CREATE USER 'tester'@'%' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON * . 'diligent' TO 'tester'@'%';
+FLUSH PRIVILEGES;
+```
 
 # Setup Diligent
 ## Locally With Docker
@@ -40,4 +93,23 @@ $ cd diligent
 $ docker-compose up
 ```
 The docker-compose up command will locally build the Docker images for Diligent Minion and Shell. It will pull the Prometheus and Grafana docker images. It will then launch four docker containers - one Minion, one Shell, one Prometheus and one Grafana.
+
+**NOTE:** Docker desktop includes Docker Compose as ```docker compose```. So depending on your docker setup, use either ```docker-compose``` or ```docker compose``` as appropriate. In the examples here we will continue to use ```docker-compose```
+
+3. Check launched containers
+In another terminal, we can use the ```docker-compose ps``` command to check the containers which have been launched. Your output should be similar to the one below, showing 4 running containers:
+```
+ubuntu@host:~/diligent$ docker-compose ps
+        Name                       Command               State                                   Ports
+---------------------------------------------------------------------------------------------------------------------------------------
+diligent_grafana_1      /run.sh                          Up      0.0.0.0:3000->3000/tcp,:::3000->3000/tcp
+diligent_minion0_1      /diligent/minion                 Up      0.0.0.0:2112->2112/tcp,:::2112->2112/tcp,
+                                                                 0.0.0.0:9119->9119/tcp,:::9119->9119/tcp
+diligent_prometheus_1   /bin/prometheus --config.f ...   Up      0.0.0.0:9090->9090/tcp,:::9090->9090/tcp
+diligent_shell_1        /diligent/shell                  Up```
+```
+
+Docker compose launches all the processes in the background. We need to attach to the interactive Diligent Shell so that we can start using Diligent:
+
+```
 
