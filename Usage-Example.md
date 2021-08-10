@@ -17,6 +17,7 @@ Use of Diligent to study the performance of a DB involves the following steps at
     - Connect to DB
     - Load the Dataspec
     - Run workload
+5. Analyse performance data
 
 # Setup The DB
 ## Install the DB Software
@@ -64,13 +65,13 @@ CREATE TABLE experiment
 ## Create Test Users
 We need to define the credentials that the application will use to connect to the DB. We need to give the user the permissions to operate on the diligent logical DB. 
 
-**WARNING**: The below SQL commands for creating a user and granting permissions is illustrative. Weak passwords and credentials can allow malicious agents to gain access to your DB. Please modify as required by the security policies in your organisation.
+**SECURITY WARNING**: The below SQL commands for creating a user and granting permissions is illustrative. Weak passwords and credentials can allow malicious agents to gain access to your DB. Please modify as required by the security policies in your organisation.
 
 ```
 CREATE USER 'tester'@'localhost' IDENTIFIED BY 'password';
-GRANT ALL PRIVILEGES ON * . 'diligent' TO 'tester'@'localhost';
+GRANT ALL PRIVILEGES ON diligent . * TO 'tester'@'localhost';
 CREATE USER 'tester'@'%' IDENTIFIED BY 'password';
-GRANT ALL PRIVILEGES ON * . 'diligent' TO 'tester'@'%';
+GRANT ALL PRIVILEGES ON diligent . * TO 'tester'@'%';
 FLUSH PRIVILEGES;
 ```
 
@@ -146,3 +147,98 @@ Done!
 The Dataspec is now saved as a file locally wherever the Diligent Shell is running.
 
 # Run Workloads
+## Add Minions
+We need to register the minions with the shell. When we issue commands in the shell to load datasets, connect to DB, run workloads, the shell issues them on all the currently registered minions.
+
+```
+diligent » minion add minion0:9119
+diligent » minion show
+minion0:9119: OK
+Successful on 1/1 minions
+```
+The minion add command takes the ```host:port``` where the minion is running. The host for the Minion when launched with Docker Compose is ```minon0```, and the default port for Minions is ```9119```
+
+## Connect to DB
+Now we instruct the Minons to connect to the DB. The URL passed to the ```db conn``` command must be of the form ```<user>:<pass>@tcp(<host>[:port])/<db>```
+
+**SECURITY WARNING: The credentials used in Diligent ```db conn``` command ARE EXPOSED IN PLAIN TEXT. The credentials may be logged, and is sent to the minions in plain-text. Either use Diligent on a test database which is torn down later, or delete the user credentials once testing is done.**
+
+Assuming that the DB is running on host ```dbhost```, we issue the following command.
+
+```
+diligent » db conn -d mysql tester:password@tcp(dbhost)/diligent
+Connecting to database locally...
+Local connection successful!
+Asking minions to connect...
+minion0:9119: OK
+Successful on 1/1 minions
+```
+
+
+## Load Dataspec
+Next, we load the Dataspec that we had defined earlier. Loading the Dataspec sends it to all the registered minions. This equips the minions to be able to run a workload, where the data is as specified in the Dataspec.
+
+```
+diligent » dataspec load 100k2k
+Loading data spec from file: 100k2k.json
+minion0:9119: OK
+Successful on 1/1 minions
+```
+
+## Run the Workloads
+For our example, we will run an insert workload first on the ```baseline``` table and then on the ```experiment``` table, and examine the latencies in Grafana.
+
+1. Run the insert workload with a concurrency of 5 on the ```baseline``` table:
+
+```
+diligent » workload run -c 5 insert baseline
+Running workload: insert
+    dataspec: 100k2k.json
+    numRows: 100000
+    recordSize: 2048
+    driver: mysql
+    url: tester:password@tcp(dbhost)/diligent
+    table: baseline
+    batchSize: 10
+    concurrency: 5
+    duration(s): 0
+Running workload on all minions...
+minion0:9119: OK
+Successful on 1/1 minions
+```
+
+We can check the status of currently running workloads using the ```workload show``` command
+```
+diligent » workload show
+minion0:9119: Currently running workload=insert table=baseline
+Successful on 1/1 minions
+```
+```
+diligent » workload show
+minion0:9119: Finished running workload=insert table=baseline
+Successful on 1/1 minions
+```
+
+We can abruptly terminate a workload using the ```workload stop``` command
+
+2. Run the insert workload with a concurrency of 5 on the ```experiment``` table:
+```
+diligent » workload run -c 5 insert experiment
+Running workload: insert
+    dataspec: 100k2k.json
+    numRows: 100000
+    recordSize: 2048
+    driver: mysql
+    url: tester:password@tcp(dbhost)/diligent
+    table: experiment
+    batchSize: 10
+    concurrency: 5
+    duration(s): 0
+Running workload on all minions...
+minion0:9119: OK
+Successful on 1/1 minions
+```
+
+# Analyse Performance Data
+Once we run workoads, we can see the performance characteristics as observed by the workload in the Grafana dashboard.
+You can access the Grafana dashboard on ```localhost:3000```. The Grafana default credentials are ```admin``` and ```admin```.
