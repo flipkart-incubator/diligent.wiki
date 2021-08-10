@@ -1,0 +1,1 @@
+* At present Diligent works with MySQL / MySQL compatible databases only (such as TiDB)
