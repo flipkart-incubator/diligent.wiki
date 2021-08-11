@@ -1,3 +1,3 @@
 * At present Diligent works with MySQL / MySQL compatible databases only (such as TiDB). We have plans for supporting PostgreSQL compatible databases in the future.
 
-* The DB credentials are sent from Shell to Minions in plantext and may be logged. Please be aware of the security risks. It is recommended to use diligent on a test DB cluster that does not pose any security risks if credentials are compromised. 
+* The DB credentials are sent from Shell to Minions in plaintext and may be logged. Please be aware of the security risks. It is recommended to use diligent on a test DB cluster that does not pose any security risks if credentials are compromised. 
