@@ -250,3 +250,17 @@ Below is a snapshot of some of the panels in the Grafana dashboard, that shows t
 We can see that the introduction of a unique secondary index has a very slight / negligible impact on the overall throughput and latencies.
 
 Observe how the rate of insert statements is high to start with, and then decreases gradually. On a longer run with a larger number of rows we may be able to see how the values settle or oscillate periodically.
+
+# Exploring Further
+This is almost everything you need to know for using Diligent. You can now experiment with running different workloads. For example you can now compare the performance of select by primary key and select by unique secondary key by running the following two workloads:
+```
+workload run select-pk experiment
+```
+```
+workload run select-uk experiment
+```
+Try varying the concurrency using the ```-c``` option. Try using the ```-txn``` variants of the workload to enable transactions. You can use the ```-b``` option along with transactional workloads to control the batch-size, which is the number of statements in a single transaction.
+
+Use the ```help``` and ```-h``` option in the Diligent Shell to explore the available commands.
+
+Also note that the commands have shorthands. For example instead of ```dataspec create ...``` we can use ```ds cr ...```, instead of ```workload run ...``` we can use ```wl run ...``` and so on.
