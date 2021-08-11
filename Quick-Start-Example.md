@@ -161,7 +161,7 @@ The minion add command takes the ```host:port``` where the minion is running. Th
 ## Connect to DB
 Now we instruct the Minons to connect to the DB. The URL passed to the ```db conn``` command must be of the form ```<user>:<pass>@tcp(<host>[:port])/<db>```
 
-**SECURITY WARNING: The credentials used in Diligent ```db conn``` command ARE EXPOSED IN PLAIN TEXT. The credentials may be logged, and is sent to the minions in plain-text. Either use Diligent on a test database which is torn down later, or delete the user credentials once testing is done.**
+**SECURITY WARNING: The credentials used in Diligent ```db conn``` command ARE EXPOSED IN PLAIN TEXT. The credentials may be logged, and is sent to the minions in plain-text. It is recommended to use Diligent on a test database which does not have any security implications if credentials are compromised.**
 
 Assuming that the DB is running on host ```dbhost```, we issue the following command.
 
