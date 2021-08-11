@@ -1,7 +1,9 @@
 Welcome to the Diligent wiki!
 
+# What is Diligent?
 Diligent is a tool we created at Flipkart for generating workloads for our SQL databases that enables us to answer specific questions about the performance of a database.
 
+# Capabilities
 Diligent provides the following key capabilities:
 - **Predefined SQL Workloads**: Diligent provides a set of predefined workloads. There are workloads for each of the for main SQL DML operations: ```insert```, ```select```, ```update```, ```delete```. For each DML operation Diligent provides workloads that operate with and without transactions. For ```select``` there are variants for lookup by primary key and and lookup by secondary key.
 - **Study the Impact of Indexes**: Diligent can run workloads on different tables. We can create similar tables that differ in the index definitions. By running ```insert``` workloads on these tables we can study the impact of adding / removing indexes on writes. By running ```select``` workloads on these tables by primary key and by secondary key we can study the impact of indexes on reads.
@@ -9,5 +11,10 @@ Diligent provides the following key capabilities:
 - **Study the Impact of Row Size**: Diligent allows us to specify the number of rows in the dataset and the size of each row. We can set the row size to simulate the workload of a particular application we have in mind. We can run multiple experiments with different row sizes to study the impact of row size.
 - **Horizontal Scalability**: Diligent can use multiple nodes to run a workload. It can be scaled horizontally to generate more load. This is especially useful for distributed / sharded databases that can handle more scale. It also helps to validate load balancing aspects if any.
 - **Visualisation Of Performance Characteristics**: Diligent exposes the observed performance characteristics of the database as Prometheus metrics. Using Prometheus + Grafana along with Diligent allows us to visualise the performance characteristics over one or more runs. This provides richer information compared to just printing some summarised stats.
-- **Large datasets**: Diligent can generate workloads for multi-TB datasets.
+- **Support For Large Datasets**: Diligent can generate workloads for multi-TB datasets.
 - **Repeatability**: Diligent captures the essential information about a dataset in a Dataspec file. By using the same Dataspec file we can repeatedly populate tables with exactly the same primary and secondary keys. This repeatability is useful in a variety of benchmarking scenarios such as: comparing the performance of the same database but tuned differently, the performance of different releases of the same database, and so on.
+
+# Next Steps
+To familiarize yourself with the key concepts related to Diligent, read the [Concepts Page](https://github.com/flipkart-incubator/diligent/wiki/Concepts)
+
+To see how to put Diligent in action read the [Quick Start Example Page](https://github.com/flipkart-incubator/diligent/wiki/Quick-Start-Example)
