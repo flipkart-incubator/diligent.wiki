@@ -1,6 +1,6 @@
 Welcome to the Diligent wiki!
 
-Diligent is a tool we created at Flipkart for generating workloads for our SQL databases that enables us to answer specific questions about the performance of the database.
+Diligent is a tool we created at Flipkart for generating workloads for our SQL databases that enables us to answer specific questions about the performance of a database.
 
 Diligent provides the following key capabilities:
 - **Predefined SQL Workloads**: Diligent provides a set of predefined workloads. There are workloads for each of the for main SQL DML operations: ```insert```, ```select```, ```update```, ```delete```. For each DML operation Diligent provides workloads that operate with and without transactions. For select there are variants for lookup by primary key and and lookup by secondary key.
