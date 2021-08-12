@@ -11,12 +11,12 @@ Use of Diligent to study the performance of a DB involves the following steps at
     - Setup one or more Diligent Minions
     - Setup the Diligent Shell
     - Setup monitoring (Prometheus and Grafana)
-3. Define a Dataspec
-4. Run workloads
+3. Prepare Diligent
+    - Define a Dataspec
     - Add the Minions
     - Connect to DB
     - Load the Dataspec
-    - Run workload
+4. Run workloads
 5. Analyse performance data
 
 # Setup The DB
@@ -24,7 +24,7 @@ Use of Diligent to study the performance of a DB involves the following steps at
 This is dependent on the DB you want to use. The Diligent Minion and Shell processes must be able to connect to the DB from wherever they are running.
 
 ## Create Diligent Schema
-To answer our question we will use two tables - a ``baseline`` table and an ``experiment`` table. 
+To answer our question we will use two tables - a ``baseline`` table and an ``experiment`` table. Both tables must have the columns required by Diligent, but we can define the indexes differently.
 - The ``baseline`` table will have only the primary key defined on the ``pk`` column. 
 - The ``experiment`` table will additionally define a unique secondary index on the ``uniq`` column
 
@@ -92,12 +92,11 @@ $ git clone https://github.com/flipkart-incubator/diligent.git
 $ cd diligent
 $ docker-compose up
 ```
+**NOTE:** Docker desktop includes Docker Compose as ```docker compose```. So depending on your docker setup, use either ```docker-compose``` or ```docker compose``` as appropriate. In the examples here we will continue to use ```docker-compose```.
+
 The docker-compose up command will locally build the Docker images for Diligent Minion and Shell. It will pull the Prometheus and Grafana docker images. It will then launch four docker containers - one Minion, one Shell, one Prometheus and one Grafana.
 
-**NOTE:** Docker desktop includes Docker Compose as ```docker compose```. So depending on your docker setup, use either ```docker-compose``` or ```docker compose``` as appropriate. In the examples here we will continue to use ```docker-compose```
-
-3. Check launched containers
-In another terminal, we can use the ```docker-compose ps``` command to check the containers which have been launched. Your output should be similar to the one below, showing 4 running containers:
+3. Check launched containers. In another terminal, we can use the ```docker-compose ps``` command to check the containers which have been launched. Your output should be similar to the one below, showing 4 running containers:
 ```
 $ docker-compose ps
         Name                       Command               State                                   Ports
@@ -133,7 +132,8 @@ Commands:
   workload, wl  run workloads
 ```
 
-# Define a Dataspec
+# Prepare Diligent
+## Define a Dataspec
 Lets say we want to run our test on a table with 1 million rows, each of approx 2KB size. We create a Dataspec as follows:
 ```
 diligent » dataspec create --num-recs 1000000 --rec-size 2048 1m2k
@@ -146,7 +146,6 @@ Done!
 
 ```1m2k``` is the name we give to the Dataspec. We can use any meaningful name as long as it is a valid file name. The Dataspec is now saved as a .json file locally wherever the Diligent Shell is running.
 
-# Run Workloads
 ## Add Minions
 We need to register the minions with the shell. When we issue commands in the shell to load datasets, connect to DB, run workloads, the shell issues them on all the currently registered minions.
 
@@ -174,7 +173,6 @@ minion0:9119: OK
 Successful on 1/1 minions
 ```
 
-
 ## Load Dataspec
 Next, we load the Dataspec that we had defined earlier. Loading the Dataspec sends it to all the registered minions. This equips the minions to be able to run a workload, where the data is as specified in the Dataspec.
 
@@ -185,10 +183,10 @@ minion0:9119: OK
 Successful on 1/1 minions
 ```
 
-## Run Workloads And Observe Performance
+# Run Workloads And Observe Performance
 For our example, we will run an insert workload first on the ```baseline``` table and then on the ```experiment``` table, and examine the latencies in Grafana.
 
-1. Run the insert workload with a concurrency of 5 on the ```baseline``` table:
+1. Run the insert workload (without transactions) with a concurrency of 5 on the ```baseline``` table:
 
 ```
 diligent » workload run -c 5 insert baseline
@@ -216,13 +214,14 @@ diligent » workload show
 minion0:9119: Currently running workload=insert table=baseline
 Successful on 1/1 minions
 ```
+After a while:
 ```
 diligent » workload show
 minion0:9119: Finished running workload=insert table=baseline
 Successful on 1/1 minions
 ```
 
-We can abruptly terminate a workload using the ```workload stop``` command
+If required, we can abruptly terminate a workload using the ```workload stop``` command.
 
 2. Once the workload completes on baseline table, we pause for a couple of minutes, and then run the same insert workload with a concurrency of 5 on the ```experiment``` table:
 ```
