@@ -62,7 +62,7 @@ The columns in the Diligent schema, and the way Diligent fills them, represents 
     - Depending on the conditions we want to simulate, we can define a non-unique secondary index on this column.
 - **ts: Timestamp**
     - Diligent fills this column with the current timestamp.
-    - It represents situations where applications use a timestamp filed that is updated with current time.
+    - It represents situations where applications use a timestamp field that is updated with current time.
     - Depending on the conditions we want to simulate, we can define a non-unique secondary index on this column.
 - **payload: Payload**
     - Diligent fills this column with a large random string.
