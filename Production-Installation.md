@@ -27,4 +27,4 @@ It is best to run these using docker containers. Please see the [docker compose 
 * For Prometheus we need to provide the prometheus configuration file which lists the minion hosts as scrape targets
 * For Grafana we need to provision the dashboard and Prometheus data source
 
-Both of these are achieved by mounting volumes into the respective containers. You can refer to the docker-file in the repo for hints.
+Both of these are achieved by mounting volumes into the respective containers.
