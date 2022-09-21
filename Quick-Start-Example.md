@@ -332,7 +332,7 @@ docker cp diligent-shell-1:/diligent/unique-index-writes-experiment-report-2022-
 The report derives its name from the name we gave to our experiment. The report uses the begin and end times of the experiment to determine the timespan it should cover.
 Thus the experiment construct in Diligent facilitates automatic report generation, and eliminates the need for us to remember timestamps manually.
 
-You can view this report here [[unique-index-writes-experiment-report-2022-09-21T063650.html]]
+You can view this report [here](unique-index-writes-experiment-report-2022-09-21T063650.html)
 
 ## Using The Grafana Dashboard
 The performance metrics are also available on the Grafana dashboard. Below is a snapshot of some of the panels in the Grafana dashboard.
