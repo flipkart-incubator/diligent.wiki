@@ -2,4 +2,6 @@
 * [Concepts](Concepts)
 * [Quick Start Example](Quick-Start-Example)
 * [Production Installation](Production-Installation)
+* [Running on Kubernetes](Running-On-Kubernetes)
+* [Scripted-Experiments](Scripted-Experiments)
 * [Limitations](Limitations)
