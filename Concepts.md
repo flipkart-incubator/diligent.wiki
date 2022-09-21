@@ -1,14 +1,15 @@
 # Architecture
-Diligent consists of two main components: Minions and Shell
-- **Minions**: We can setup Diligent with one or more Minion nodes. These simulate application nodes. They connect to the DB and execute SQL operations on the DB to simulate workloads.
-- **Shell**: It is an interactive command line shell that we can use to issue commands to a collection of Minion nodes. This is the main user interface for using Diligent.
+Diligent consists of three main components: Minions, Boss and Shell
+- **Minions**: We can setup Diligent with one or more Minion nodes. These simulate application nodes. They connect to the DB and execute SQL operations on the DB according to the specified workload.
+- **Boss**: A diligent cluster has one Boss node. Minions register with the Boss on startup. The boss coordinates the execution of workload jobs on the available set of minions. 
+- **Shell**: Provides a CLI interface to issue commands to a diligent cluster. It be used both interactively and non-interactively. This is the main user interface for using Diligent. 
 
 Additionally to view the metrics, we need to use [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/)
 
-TODO: Insert Diagram
+[[diligent-architecture.png]]
 
 # Diligent Schema
-Diligent simulates application workload by reading / writing data to a table. The table is expected to have the following columns:
+Diligent simulates application workload on the DB by reading / writing data to a table. The table is expected to have the following columns:
 
 ```
 CREATE TABLE baseline
@@ -90,9 +91,8 @@ Not all fields in the Diligent schema is exactly repeatable. The sequence number
 Dataspecs can be created, examined and used through the Diligent Shell.
 
 # Workloads
-Once a Dataspec has been defined, we can use Diligent to execute workloads against a DB. While running the workload, Diligent will use the primary and secondary keys as specified in the Dataspec.
+Diligent provides the following SQL workloads:
 
-Diligent provides the following workloads:
 - **insert**
     - Inserts records into the specified table in random order by primary key.
     - Does not use transactions.
@@ -129,3 +129,6 @@ Diligent provides the following workloads:
 - **delete-txn**
     - Same as delete workload above, except that it uses transactions.
     - B records are deleted in one transaction, where B is the batch-size specified while running the workload
+
+# Jobs
+A Job is one run of a workload on the DB. To run a Job we need specify the Dataspec to be used, the workload to run, and the DB connection details.

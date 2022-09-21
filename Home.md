@@ -1,7 +1,7 @@
 Welcome to the Diligent wiki!
 
 # What is Diligent?
-Diligent is a tool we created at Flipkart for generating workloads for our SQL databases that enables us to answer specific questions about the performance of a database.
+Diligent is a tool we created at Flipkart for running performance experiments on our SQL databases.
 
 # Capabilities
 Diligent provides the following key capabilities:
@@ -11,8 +11,10 @@ Diligent provides the following key capabilities:
 - **Study the Impact of Row Size**: Diligent allows us to specify the number of rows in the dataset and the size of each row. We can set the row size to simulate the workload of a particular application we have in mind. We can run multiple experiments with different row sizes to study the impact of row size.
 - **Horizontal Scalability**: Diligent can use multiple nodes to run a workload. It can be scaled horizontally to generate more load. This is especially useful for distributed / sharded databases that can handle more scale. It also helps to validate load balancing aspects if any.
 - **Visualisation Of Performance Characteristics**: Diligent exposes the observed performance characteristics of the database as Prometheus metrics. Using Prometheus + Grafana along with Diligent allows us to visualise the performance characteristics over one or more runs. This provides richer information compared to just printing some summarised stats.
+- **Report Generation**: Diligent can produce an HTML report which has charts of the observed performance. This allows results to be captured and stored easily for future reference. 
 - **Support For Large Datasets**: Diligent can generate workloads for multi-TB datasets.
 - **Repeatability**: Diligent captures the essential information about a dataset in a Dataspec file. By using the same Dataspec file we can repeatedly populate tables with exactly the same primary and secondary keys. This repeatability is useful in a variety of benchmarking scenarios such as: comparing the performance of the same database but tuned differently, the performance of different releases of the same database, and so on.
+- **Automation**: Diligent allows us to represent commonly run experiments as parameterized scripts. We can then execute these scripts as needed and get a report of the observed metrics.
 
 # Next Steps
 To familiarize yourself with the key concepts related to Diligent, read the [Concepts Page](https://github.com/flipkart-incubator/diligent/wiki/Concepts)
