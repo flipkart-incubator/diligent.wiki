@@ -340,9 +340,7 @@ Note that the metrics data in Prometheus will be lost if we destroy the containe
 
 [[perf-comparison-01.png]]
 
-We can see that the introduction of a unique secondary index has a very slight / negligible impact on the overall throughput and latencies.
-
-Observe how the rate of insert statements is high to start with, and then decreases gradually. On a longer run with a larger number of rows we may be able to see how the values settle or oscillate periodically.
+We can see that the introduction of a unique secondary index has a slight impact on the overall throughput and latencies. Observe how the rate of insert statements is high to start with, and then decreases gradually. On a longer run with a larger number of rows we will be able to see if the values settle and hold steady, or if we see periodic spikes in latency.
 
 # Exploring Further
 This is almost everything you need to know for using Diligent. 
